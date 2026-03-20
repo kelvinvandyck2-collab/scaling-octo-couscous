@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>Admin Dashboard | Land O'Lakes Farm Solutions</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #1f6430;
+      --primary-dark: #0f4d21;
+      --primary-light: #e8f5e9;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #3b82f6;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+      --radius: 1rem;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* Navigation */
+    .nav-bar {
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .brand-icon {
+      font-size: 1.8rem;
+    }
+
+    .brand-text {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .admin-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .admin-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .logout-btn:hover {
+      background: #fee2e2;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .stat-icon {
+      position: absolute;
+      right: 1rem;
+      top: 1rem;
+      font-size: 2rem;
+      opacity: 0.1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Table Container */
+    .table-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .table-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .table-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .search-input {
+      padding: 0.6rem 0.75rem 0.6rem 2.25rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      width: 250px;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(31, 100, 48, 0.1);
+    }
+
+    /* Application Cards */
+    .applications-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .application-card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .application-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .applicant-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .status-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-pending {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .status-accepted {
+      background: rgba(34, 197, 94, 0.9);
+      color: white;
+    }
+
+    .status-rejected {
+      background: rgba(239, 68, 68, 0.9);
+      color: white;
+    }
+
+    .status-reviewed {
+      background: rgba(59, 130, 246, 0.9);
+      color: white;
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .card-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .info-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .info-value {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .info-value.email {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .info-value.email:hover {
+      text-decoration: underline;
+    }
+
+    .card-footer {
+      padding: 1rem 1.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .application-date {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn-view-card {
+      background: var(--primary-light);
+      border: none;
+      padding: 0.4rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .btn-view-card:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    /* Loading State */
+    .loading-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .loading-card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .loading-card .card-header {
+      height: 70px;
+      background: #f1f5f9;
+    }
+
+    .loading-card .card-body {
+      height: 120px;
+      background: #fafbfc;
+    }
+
+    .loading-card .card-footer {
+      height: 60px;
+      background: #f8fafc;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* Pagination */
+    .pagination {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .page-info {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .pagination-controls {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .page-btn {
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 1.5rem;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalSlideIn 0.3s ease;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      padding: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: white;
+      border-radius: 1.5rem 1.5rem 0 0;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .close-modal:hover {
+      background: #f1f5f9;
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .detail-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .detail-section h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .detail-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+    }
+
+    .detail-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .detail-value a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .detail-value a:hover {
+      text-decoration: underline;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .status-update {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Loading State */
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+    }
+
+    .loading i {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 1100;
+      animation: slideIn 0.3s ease;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    /* Approval Section */
+    .approval-section {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--border);
+      background: #fafcff;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+    }
+
+    .approval-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .approval-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-approve, .btn-reject {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 120px;
+      justify-content: center;
+    }
+
+    .btn-approve {
+      background: #dcfce7;
+      color: #166534;
+      border: 2px solid #bbf7d0;
+    }
+
+    .btn-approve:hover {
+      background: #bbf7d0;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-reject {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 2px solid #fecaca;
+    }
+
+    .btn-reject:hover {
+      background: #fecaca;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    .decision-status {
+      padding: 1rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .decision-approved {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .decision-rejected {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .decision-pending {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nav-container {
+        padding: 0.75rem 1rem;
+      }
+
+      .brand-text {
+        font-size: 1rem;
+      }
+
+      .admin-name {
+        display: none;
+      }
+
+      .container {
+        padding: 1rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+
+      .stat-card {
+        padding: 1rem;
+      }
+
+      .stat-value {
+        font-size: 1.5rem;
+      }
+
+      .table-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+
+      .pagination {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .modal-content {
+        margin: 0;
+        max-height: 95vh;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Mobile card layout */
+      .applications-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .application-card {
+        margin: 0 0.5rem;
+      }
+
+      .card-header {
+        padding: 1rem;
+      }
+
+      .card-body {
+        padding: 1rem;
+      }
+
+      .card-footer {
+        padding: 0.75rem 1rem;
+      }
+
+      .applicant-name {
+        font-size: 1rem;
+      }
+
+      .status-badge {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+      }
+
+      .card-info {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .btn-view-card {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-icon {
+        font-size: 1.4rem;
+      }
+
+      .brand-text {
+        font-size: 0.9rem;
+      }
+
+      .logout-btn span {
+        display: none;
+      }
+
+      .logout-btn i {
+        margin: 0;
+      }
+
+      /* Extra small screen card optimizations */
+      .applications-grid {
+        gap: 0.75rem;
+      }
+
+      .application-card {
+        margin: 0 0.25rem;
+      }
+
+      .card-header {
+        padding: 0.75rem;
+      }
+
+      .card-body {
+        padding: 0.75rem;
+      }
+
+      .card-footer {
+        padding: 0.5rem 0.75rem;
+      }
+
+      .applicant-name {
+        font-size: 0.9rem;
+      }
+
+      .info-value {
+        font-size: 0.8rem;
+      }
+
+      .btn-view-card {
+        padding: 0.35rem 0.7rem;
+        font-size: 0.75rem;
+      }
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav-bar">
+  <div class="nav-container">
+    <div class="brand">
+      <span class="brand-icon">🌾</span>
+      <span class="brand-text">Land O'Lakes Admin</span>
+    </div>
+    <div class="admin-info">
+      <span class="admin-name" id="adminName">Administrator</span>
+      <button id="logoutBtn" class="logout-btn">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- Stats Cards -->
+  <div class="stats-grid" id="statsContainer">
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-users"></i></div>
+      <div class="stat-label">Total Applications</div>
+      <div class="stat-value" id="totalApps">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-clock"></i></div>
+      <div class="stat-label">Pending Review</div>
+      <div class="stat-value" id="pendingApps">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+      <div class="stat-label">Accepted</div>
+      <div class="stat-value" id="acceptedApps">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fas fa-times-circle"></i></div>
+      <div class="stat-label">Rejected</div>
+      <div class="stat-value" id="rejectedApps">—</div>
+    </div>
+  </div>
+
+  <!-- Applications Cards -->
+  <div class="table-wrapper">
+    <div class="table-header">
+      <div class="table-title">
+        <i class="fas fa-file-alt" style="color: var(--primary);"></i>
+        Recent Applications
+      </div>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search by name or email...">
+      </div>
+    </div>
+    <div id="applicationsContainer" class="applications-grid">
+      <div class="loading-grid">
+        <div class="loading-card"></div>
+        <div class="loading-card"></div>
+        <div class="loading-card"></div>
+        <div class="loading-card"></div>
+        <div class="loading-card"></div>
+        <div class="loading-card"></div>
+      </div>
+    </div>
+    <div class="pagination">
+      <div class="page-info" id="pageInfo">Page 1 of 1</div>
+      <div class="pagination-controls">
+        <button class="page-btn" id="prevBtn" onclick="changePage(-1)">
+          <i class="fas fa-chevron-left"></i> Previous
+        </button>
+        <button class="page-btn" id="nextBtn" onclick="changePage(1)">
+          Next <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Application Details Modal -->
+<div id="viewModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title">
+        <i class="fas fa-user-circle" style="color: var(--primary);"></i>
+        Application Details
+      </div>
+      <button id="closeModalBtn" class="close-modal">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <div class="loading">
+        <i class="fas fa-spinner"></i><br>
+        Loading details...
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // API Configuration
+  const API_BASE_URL = window.location.origin;
+  let currentPage = 1;
+  let currentSearch = '';
+  let currentStatus = '';
+  let totalPages = 1;
+  const limit = 10;
+
+  // Check authentication
+  const token = localStorage.getItem('adminToken');
+  if (!token) {
+    window.location.href = '/login';
+  }
+
+  // Set admin name from localStorage
+  const adminName = localStorage.getItem('adminUsername') || 'Administrator';
+  document.getElementById('adminName').textContent = adminName;
+
+  // Helper function to show toast notification
+  function showToast(message, isError = false) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `<i class="fas ${isError ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i> ${message}`;
+    toast.style.background = isError ? '#ef4444' : '#1f6430';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+  }
+
+  // Fetch statistics
+  async function fetchStats() {
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/applications/stats/summary`);
+      const result = await response.json();
+      if (result.success) {
+        document.getElementById('totalApps').textContent = result.data.total || 0;
+        document.getElementById('pendingApps').textContent = result.data.pending || 0;
+        document.getElementById('acceptedApps').textContent = result.data.accepted || 0;
+        document.getElementById('rejectedApps').textContent = result.data.rejected || 0;
+      }
+    } catch (error) {
+      console.error('Error fetching stats:', error);
+    }
+  }
+
+  // Fetch applications
+  async function fetchApplications(page = 1, search = '') {
+    const container = document.getElementById('applicationsContainer');
+    container.innerHTML = `
+      <div class="loading-grid">
+        <div class="loading-card"></div>
+        <div class="loading-card"></div>
+        <div class="loading-card"></div>
+        <div class="loading-card"></div>
+        <div class="loading-card"></div>
+        <div class="loading-card"></div>
+      </div>
+    `;
+
+    try {
+      let url = `${API_BASE_URL}/api/applications?page=${page}&limit=${limit}`;
+      if (search) {
+        url = `${API_BASE_URL}/api/applications/search/${encodeURIComponent(search)}?page=${page}&limit=${limit}`;
+      }
+
+      const response = await fetch(url);
+      const result = await response.json();
+
+      if (result.success) {
+        renderCards(result.data);
+        updatePagination(result.pagination);
+      } else {
+        container.innerHTML = `<div class="empty-state"><i class="fas fa-database"></i><br>Failed to load data</div>`;
+      }
+    } catch (error) {
+      console.error('Error fetching applications:', error);
+      container.innerHTML = `<div class="empty-state"><i class="fas fa-wifi"></i><br>Network error. Please check connection.</div>`;
+    }
+  }
+
+  // Render cards
+  function renderCards(data) {
+    const container = document.getElementById('applicationsContainer');
+    if (!data || data.length === 0) {
+      container.innerHTML = `<div class="empty-state"><i class="fas fa-inbox"></i><br>No applications found</div>`;
+      return;
+    }
+
+    container.innerHTML = data.map(app => `
+      <div class="application-card">
+        <div class="card-header">
+          <div class="applicant-name">
+            <i class="fas fa-user"></i>
+            ${escapeHtml(app.full_name)}
+          </div>
+          <span class="status-badge status-${app.status || 'pending'}">
+            ${app.status || 'Pending'}
+          </span>
+        </div>
+        <div class="card-body">
+          <div class="card-info">
+            <div class="info-item">
+              <span class="info-label">Email</span>
+              <a href="mailto:${escapeHtml(app.email)}" class="info-value email">${escapeHtml(app.email)}</a>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Phone</span>
+              <span class="info-value">${escapeHtml(app.phone_number)}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Previous Job</span>
+              <span class="info-value">${escapeHtml(app.previous_job_type || 'N/A')}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Experience</span>
+              <span class="info-value">${escapeHtml(app.worked_remotely || 'N/A')}</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="application-date">
+            <i class="fas fa-calendar"></i>
+            ${new Date(app.application_date).toLocaleDateString()}
+          </div>
+          <div class="card-actions">
+            <button class="btn-view-card" data-id="${app.id}">
+              <i class="fas fa-eye"></i> View Details
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Update pagination
+  function updatePagination(pagination) {
+    if (pagination) {
+      currentPage = pagination.page;
+      totalPages = pagination.pages;
+      document.getElementById('pageInfo').textContent = `Page ${pagination.page} of ${pagination.pages || 1}`;
+      document.getElementById('prevBtn').disabled = pagination.page <= 1;
+      document.getElementById('nextBtn').disabled = pagination.page >= pagination.pages;
+    }
+  }
+
+  // Change page
+  function changePage(delta) {
+    const newPage = currentPage + delta;
+    if (newPage >= 1 && newPage <= totalPages) {
+      currentPage = newPage;
+      fetchApplications(currentPage, currentSearch);
+    }
+  }
+
+  // View application details
+  async function viewApplication(id) {
+    const modal = document.getElementById('viewModal');
+    const modalBody = document.getElementById('modalBody');
+    
+    modal.classList.add('show');
+    modalBody.innerHTML = '<div class="loading"><i class="fas fa-spinner"></i><br>Loading details...</div>';
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/applications/${id}`);
+      const result = await response.json();
+
+      if (result.success) {
+        renderModal(result.data);
+      } else {
+        modalBody.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><br>${result.error || 'Failed to load details'}</div>`;
+      }
+    } catch (error) {
+      modalBody.innerHTML = `<div class="empty-state"><i class="fas fa-wifi"></i><br>Network error</div>`;
+    }
+  }
+
+  // Render modal content
+  function renderModal(data) {
+    const modalBody = document.getElementById('modalBody');
+    
+    modalBody.innerHTML = `
+      <div class="detail-section">
+        <h4><i class="fas fa-user"></i> Personal Information</h4>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">Full Name</span>
+            <span class="detail-value">${escapeHtml(data.full_name)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Status</span>
+            <span class="detail-value"><span class="badge badge-${data.status || 'pending'}">${data.status || 'Pending'}</span></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Email</span>
+            <span class="detail-value"><a href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Phone</span>
+            <span class="detail-value">${escapeHtml(data.phone_number)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Date of Birth</span>
+            <span class="detail-value">${new Date(data.dob).toLocaleDateString()} <span style="color: var(--text-secondary);">(Age: ${data.age || 'N/A'})</span></span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Gender</span>
+            <span class="detail-value">${escapeHtml(data.gender)}</span>
+          </div>
+          <div class="detail-item full-width">
+            <span class="detail-label">Current Address</span>
+            <span class="detail-value">${escapeHtml(data.current_address)}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4><i class="fas fa-briefcase"></i> Employment Details</h4>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">Previous Job Type</span>
+            <span class="detail-value">${escapeHtml(data.previous_job_type)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Worked Remotely</span>
+            <span class="detail-value">${escapeHtml(data.worked_remotely)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Flexible Hours</span>
+            <span class="detail-value">${escapeHtml(data.flexible_hours)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Payment Cycle</span>
+            <span class="detail-value">${escapeHtml(data.payment_cycle)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Salary Preference</span>
+            <span class="detail-value">${escapeHtml(data.salary_preference)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Mobile Carrier</span>
+            <span class="detail-value">${escapeHtml(data.mobile_carrier)}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4><i class="fas fa-bank"></i> Financial Information</h4>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">Bank Name</span>
+            <span class="detail-value">${escapeHtml(data.bank_name)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Has Credit Card</span>
+            <span class="detail-value">${escapeHtml(data.has_credit_card)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Criminal Record</span>
+            <span class="detail-value">${escapeHtml(data.criminal_record)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Agrees to Rules</span>
+            <span class="detail-value">${escapeHtml(data.agree_to_rules)}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4><i class="fas fa-comment"></i> About the Applicant</h4>
+        <div class="detail-item full-width">
+          <span class="detail-value" style="background: #f8fafc; padding: 1rem; border-radius: 0.5rem; line-height: 1.6;">${escapeHtml(data.about_yourself)}</span>
+        </div>
+      </div>
+
+      <div class="detail-section">
+        <h4><i class="fas fa-info-circle"></i> Metadata</h4>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <span class="detail-label">Application Date</span>
+            <span class="detail-value">${new Date(data.application_date).toLocaleString()}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">IP Address</span>
+            <span class="detail-value">${escapeHtml(data.ip_address || 'N/A')}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="approval-section">
+        <div class="approval-header">
+          <i class="fas fa-gavel"></i> Application Decision
+        </div>
+        <div class="approval-buttons">
+          <button id="approveBtn" class="btn-approve" data-id="${data.id}">
+            <i class="fas fa-check"></i> Approve & Send Email
+          </button>
+          <button id="rejectBtn" class="btn-reject" data-id="${data.id}">
+            <i class="fas fa-times"></i> Reject
+          </button>
+        </div>
+        <div id="decisionStatus" class="decision-status decision-${data.status || 'pending'}">
+          <i class="fas fa-info-circle"></i> Current Status: ${data.status || 'Pending'}
+        </div>
+      </div>
+    `;
+  }
+
+  // Close modal
+  function closeModal() {
+    document.getElementById('viewModal').classList.remove('show');
+  }
+
+  // Logout
+  function logout() {
+    localStorage.removeItem('adminToken');
+    localStorage.removeItem('adminUsername');
+    window.location.href = '/login';
+  }
+
+  // Escape HTML
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  // Debounce search
+  let searchTimeout;
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+      currentSearch = e.target.value;
+      currentPage = 1;
+      fetchApplications(1, currentSearch);
+    }, 500);
+  });
+
+  // Event listeners
+  document.getElementById('logoutBtn').addEventListener('click', logout);
+  document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+  document.getElementById('viewModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) closeModal();
+  });
+
+  // View button event delegation
+  document.getElementById('applicationsContainer').addEventListener('click', (e) => {
+    if (e.target.classList.contains('btn-view-card') || e.target.closest('.btn-view-card')) {
+      const button = e.target.classList.contains('btn-view-card') ? e.target : e.target.closest('.btn-view-card');
+      const id = button.getAttribute('data-id');
+      if (id) {
+        viewApplication(id);
+      }
+    }
+  });
+
+  // Approval/Rejection event delegation
+  document.getElementById('modalBody').addEventListener('click', async (e) => {
+    if (e.target.classList.contains('btn-approve') || e.target.closest('.btn-approve')) {
+      const button = e.target.classList.contains('btn-approve') ? e.target : e.target.closest('.btn-approve');
+      const id = button.getAttribute('data-id');
+      if (id) {
+        await handleApproval(id, 'accepted');
+      }
+    }
+
+    if (e.target.classList.contains('btn-reject') || e.target.closest('.btn-reject')) {
+      const button = e.target.classList.contains('btn-reject') ? e.target : e.target.closest('.btn-reject');
+      const id = button.getAttribute('data-id');
+      if (id) {
+        await handleApproval(id, 'rejected');
+      }
+    }
+  });
+
+  // Handle approval/rejection
+  async function handleApproval(id, status) {
+    const approveBtn = document.getElementById('approveBtn');
+    const rejectBtn = document.getElementById('rejectBtn');
+    const decisionStatus = document.getElementById('decisionStatus');
+
+    // Disable buttons during processing
+    approveBtn.disabled = true;
+    rejectBtn.disabled = true;
+    approveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+    rejectBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/applications/${id}/approve`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ status })
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        // Determine email status text
+        const emailSent = result.emailSent === true;
+        const emailText = emailSent
+          ? 'Email sent successfully'
+          : 'Email not sent (check SMTP configuration)';
+
+        // Update UI
+        decisionStatus.className = `decision-status decision-${status}`;
+        decisionStatus.innerHTML = `<i class="fas ${status === 'accepted' ? 'fa-check-circle' : 'fa-times-circle'}"></i> ${status === 'accepted' ? 'Approved' : 'Rejected'} - ${emailText}`;
+
+        // Update card status
+        const card = document.querySelector(`[data-id="${id}"].btn-view-card`).closest('.application-card');
+        const statusBadge = card.querySelector('.status-badge');
+        statusBadge.className = `status-badge status-${status}`;
+        statusBadge.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+
+        // Refresh stats
+        fetchStats();
+
+        showToast(`Application ${status === 'accepted' ? 'approved' : 'rejected'} (${emailText.toLowerCase()})`, emailSent === false);
+      } else {
+        throw new Error(result.error || 'Failed to process application');
+      }
+    } catch (error) {
+      console.error('Error processing application:', error);
+      showToast(`Failed to process application: ${error.message}`, true);
+
+      // Reset button states
+      approveBtn.disabled = false;
+      rejectBtn.disabled = false;
+      approveBtn.innerHTML = '<i class="fas fa-check"></i> Approve & Send Email';
+      rejectBtn.innerHTML = '<i class="fas fa-times"></i> Reject';
+    }
+  }
+
+  // Initialize
+  fetchStats();
+  fetchApplications();
+
+  // Auto refresh stats every 30 seconds
+  setInterval(fetchStats, 30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Land O'Lakes Farm Solutions | Employment Application</title>
+  <link rel="icon" href="/logo.png" type="image/png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e8f0e5 0%, #d4e2d0 100%);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      padding: 2rem 1.5rem;
+      color: #1a2e1f;
+      min-height: 100vh;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+
+    .application-card {
+      max-width: 1150px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    /* Centered Header with Logo */
+    .hero-header {
+      background: linear-gradient(135deg, #1c4d2d 0%, #0f3b21 100%);
+      padding: 2rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .logo-placeholder {
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.3s;
+      overflow: hidden;
+    }
+
+    .logo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-header h2 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #d9f0d6;
+      margin-top: 0.3rem;
+    }
+
+    .required-badge {
+      background: #f5b042;
+      color: #1e3a1e;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-top: 0.8rem;
+    }
+
+    .form-content {
+      padding: 2rem 2.5rem 2.5rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.6rem 2rem;
+    }
+
+    .full-span {
+      grid-column: span 2;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .input-group label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: #2b5430;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .asterisk {
+      color: #e25c4a;
+      font-weight: 800;
+    }
+
+    input, select, textarea {
+      padding: 0.8rem 1rem;
+      border: 1.5px solid #e0e8db;
+      border-radius: 1.2rem;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      background: #fefefb;
+      transition: all 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #3a7e3c;
+      box-shadow: 0 0 0 3px rgba(58, 126, 60, 0.15);
+      outline: none;
+    }
+
+    .radio-group-modern {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      background: #fafcf8;
+      padding: 0.6rem 1rem;
+      border-radius: 1.5rem;
+      border: 1px solid #e2ebdd;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .radio-option input {
+      width: 1rem;
+      height: 1rem;
+      accent-color: #2a6b2f;
+      margin: 0;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 95px;
+    }
+
+    /* Rules Card */
+    .final-rules-section {
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .rules-card {
+      background: #fef9e8;
+      border-left: 6px solid #f5b042;
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    .rules-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #2b542c;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .rules-header span:first-child {
+      font-size: 1.3rem;
+    }
+
+    .rules-toggle-icon {
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+      margin-left: auto;
+    }
+
+    .rules-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out;
+      background: #fffcf0;
+      border-radius: 1rem;
+    }
+
+    .rules-content.open {
+      max-height: 550px;
+      transition: max-height 0.5s ease-in;
+      margin-top: 0.8rem;
+    }
+
+    .rules-inner {
+      padding: 0.8rem 1rem 0.8rem 1.2rem;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: #2c3e2a;
+      border-top: 1px solid #f0e2c0;
+    }
+
+    .rules-inner p {
+      margin-bottom: 0.5rem;
+    }
+
+    .rules-inner ul {
+      margin-left: 1.3rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .rules-inner li {
+      margin: 0.3rem 0;
+    }
+
+    .agreement-highlight {
+      background: #eaf5e6;
+      padding: 0.4rem 0.8rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      display: inline-block;
+      margin-top: 0.3rem;
+    }
+
+    .agreement-question {
+      margin-top: 0.2rem;
+    }
+
+    .agreement-question label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: none;
+      color: #1f4a2a;
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .error-msg {
+      color: #d9534f;
+      font-size: 0.7rem;
+      font-weight: 500;
+      margin-top: 0.2rem;
+    }
+
+    .field-error {
+      border-color: #e67e6e !important;
+      background-color: #fff7f5 !important;
+    }
+
+    .divider {
+      margin: 1.5rem 0 1rem;
+      height: 1px;
+      background: linear-gradient(90deg, #d0dec8, #ffffff);
+    }
+
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-clear {
+      background: #edf2ea;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .btn-clear:hover {
+      background: #dfe7da;
+      transform: translateY(-1px);
+    }
+
+    .btn-submit {
+      background: #1f6430;
+      border: none;
+      padding: 0.85rem 2.2rem;
+      border-radius: 3rem;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 5px 12px rgba(31,100,48,0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: #0f4d21;
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .toast-modern {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      background: #1f6430;
+      color: white;
+      padding: 30px 40px;
+      border-radius: 16px;
+      font-weight: 500;
+      font-size: 1.1rem;
+      box-shadow: 0 12px 40px rgba(31, 100, 48, 0.4);
+      z-index: 1001;
+      opacity: 0;
+      transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+      pointer-events: none;
+      max-width: 85%;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .toast-modern-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.4s ease-out;
+      pointer-events: none;
+    }
+
+    .toast-modern-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .toast-modern.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+    }
+
+    @media (max-width: 750px) {
+      body {
+        padding: 1rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .full-span {
+        grid-column: span 1;
+      }
+      .form-content {
+        padding: 1.5rem;
+      }
+      .hero-header {
+        padding: 1.5rem;
+      }
+      .rules-card {
+        padding: 1rem;
+      }
+      .action-bar {
+        flex-direction: column-reverse;
+      }
+      .btn-clear, .btn-submit {
+        width: 100%;
+        justify-content: center;
+      }
+      .toast-modern {
+        max-width: 90%;
+        padding: 25px 30px;
+        font-size: 1rem;
+      }
+    }
+
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="application-card">
+  <div class="hero-header">
+    <div class="logo-container">
+      <div class="logo-placeholder" id="logoContainer">
+        <img id="logoImage" src="/logo.png" alt="Company Logo">
+      </div>
+    </div>
+    <h1>Land O'Lakes Farm Solutions LLC</h1>
+    <h2>Employment Application — grow with us</h2>
+    <div class="required-badge">✦ All * fields are mandatory</div>
+  </div>
+
+  <div class="form-content">
+    <form id="applicationForm" novalidate>
+      <div class="form-grid">
+        <!-- Full Name -->
+        <div class="input-group full-span">
+          <label>Full Name <span class="asterisk">*</span></label>
+          <input type="text" id="fullName" placeholder="e.g., Jordan Lee Carter" autocomplete="name">
+          <div class="error-msg" id="fullNameError"></div>
+        </div>
+
+        <!-- Current Address -->
+        <div class="input-group full-span">
+          <label>Current Address <span class="asterisk">*</span></label>
+          <input type="text" id="address" placeholder="Street, City, State, ZIP">
+          <div class="error-msg" id="addressError"></div>
+        </div>
+
+        <!-- DOB -->
+        <div class="input-group">
+          <label>Date of Birth <span class="asterisk">*</span></label>
+          <input type="date" id="dob">
+          <div class="error-msg" id="dobError"></div>
+        </div>
+
+        <!-- Email -->
+        <div class="input-group">
+          <label>Email Address <span class="asterisk">*</span></label>
+          <input type="email" id="email" placeholder="name@example.com">
+          <div class="error-msg" id="emailError"></div>
+        </div>
+
+        <!-- Phone -->
+        <div class="input-group">
+          <label>Phone Number <span class="asterisk">*</span></label>
+          <input type="tel" id="phone" placeholder="(123) 456-7890">
+          <div class="error-msg" id="phoneError"></div>
+        </div>
+
+        <!-- Gender -->
+        <div class="input-group">
+          <label>Gender <span class="asterisk">*</span></label>
+          <div class="radio-group-modern">
+            <label class="radio-option"><input type="radio" name="gender" value="Male"> Male</label>
+            <label class="radio-option"><input type="radio" name="gender" value="Female"> Female</label>
+            <label class="radio-option"><input type="radio" name="gender" value="Non-binary"> Non-binary</label>
+            <label class="radio-option"><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</label>
+          </div>
+          <div class="error-msg" id="genderError"></div>
+        </div>
+
+        <!-- Criminal Record -->
+        <div class="input-group">
+          <label>Criminal Record? <span class="asterisk">*</span></label>
+          <div class="radio-group-modern">
+            <label class="radio-option"><input type="radio" name="criminalRecord" value="Yes"> Yes</label>
+            <label class="radio-option"><input type="radio" name="criminalRecord" value="No"> No</label>
+            <label class="radio-option"><input type="radio" name="criminalRecord" value="Prefer not to disclose"> Prefer not to disclose</label>
+          </div>
+          <div class="error-msg" id="criminalError"></div>
+        </div>
+
+        <!-- Bank Name -->
+        <div class="input-group">
+          <label>Bank You Associate With <span class="asterisk">*</span></label>
+          <input type="text" id="bankName" placeholder="e.g., Chase, Wells Fargo, etc.">
+          <div class="error-msg" id="bankError"></div>
+        </div>
+
+        <!-- Credit Card -->
+        <div class="input-group">
+          <label>Do You Have A Credit Card? <span class="asterisk">*</span></label>
+          <div class="radio-group-modern">
+            <label class="radio-option"><input type="radio" name="hasCreditCard" value="Yes"> Yes</label>
+            <label class="radio-option"><input type="radio" name="hasCreditCard" value="No"> No</label>
+          </div>
+          <div class="error-msg" id="creditCardError"></div>
+        </div>
+
+        <!-- Direct Deposit or Check -->
+        <div class="input-group">
+          <label>Salary Preference <span class="asterisk">*</span></label>
+          <div class="radio-group-modern">
+            <label class="radio-option"><input type="radio" name="salaryPreference" value="Direct Deposit"> Direct Deposit</label>
+            <label class="radio-option"><input type="radio" name="salaryPreference" value="Physical Check"> Physical Check</label>
+          </div>
+          <div class="error-msg" id="salaryPrefError"></div>
+        </div>
+
+        <!-- Flexible schedules -->
+        <div class="input-group full-span">
+          <label>Willing & able to work flexible schedules or extended hours? <span class="asterisk">*</span></label>
+          <div class="radio-group-modern">
+            <label class="radio-option"><input type="radio" name="flexibleHours" value="Yes"> Yes</label>
+            <label class="radio-option"><input type="radio" name="flexibleHours" value="No"> No</label>
+            <label class="radio-option"><input type="radio" name="flexibleHours" value="With restrictions"> With restrictions</label>
+          </div>
+          <div class="error-msg" id="flexibleError"></div>
+        </div>
+
+        <!-- Payment Weekly/Bi-Weekly -->
+        <div class="input-group">
+          <label>Payment Method: Weekly or Bi-Weekly? <span class="asterisk">*</span></label>
+          <div class="radio-group-modern">
+            <label class="radio-option"><input type="radio" name="paymentCycle" value="Weekly"> Weekly</label>
+            <label class="radio-option"><input type="radio" name="paymentCycle" value="Bi-Weekly"> Bi-Weekly</label>
+          </div>
+          <div class="error-msg" id="paymentCycleError"></div>
+        </div>
+
+        <!-- Mobile Carrier -->
+        <div class="input-group full-span">
+          <label>Mobile Phone Carrier <span class="asterisk">*</span></label>
+          <div class="radio-group-modern">
+            <label class="radio-option"><input type="radio" name="mobileCarrier" value="AT&T"> AT&T</label>
+            <label class="radio-option"><input type="radio" name="mobileCarrier" value="Verizon"> Verizon</label>
+            <label class="radio-option"><input type="radio" name="mobileCarrier" value="T-Mobile"> T-Mobile</label>
+            <label class="radio-option"><input type="radio" name="mobileCarrier" value="US Cellular"> US Cellular</label>
+            <label class="radio-option"><input type="radio" name="mobileCarrier" value="Other"> Other</label>
+          </div>
+          <div class="error-msg" id="carrierError"></div>
+        </div>
+
+        <!-- Job Type Before -->
+        <div class="input-group">
+          <label>What Type Of Job Have You Had Before? <span class="asterisk">*</span></label>
+          <input type="text" id="jobTypePrev" placeholder="e.g., Agriculture, Logistics, Admin">
+          <div class="error-msg" id="jobTypeError"></div>
+        </div>
+
+        <!-- Worked remotely before -->
+        <div class="input-group">
+          <label>Have You Ever Worked Remotely Before? <span class="asterisk">*</span></label>
+          <div class="radio-group-modern">
+            <label class="radio-option"><input type="radio" name="remoteExp" value="Yes"> Yes</label>
+            <label class="radio-option"><input type="radio" name="remoteExp" value="No"> No</label>
+            <label class="radio-option"><input type="radio" name="remoteExp" value="Occasionally"> Occasionally</label>
+          </div>
+          <div class="error-msg" id="remoteError"></div>
+        </div>
+
+        <!-- About yourself -->
+        <div class="input-group full-span">
+          <label>Tell Us A Little About Yourself? <span class="asterisk">*</span></label>
+          <textarea id="aboutYourself" placeholder="Share your background, skills, and why you'd be a great fit for Land O'Lakes Farm Solutions (minimum 20 characters)"></textarea>
+          <div class="error-msg" id="aboutError"></div>
+        </div>
+      </div>
+
+      <!-- RULES & REGULATIONS SECTION -->
+      <div class="final-rules-section">
+        <div class="rules-card" id="rulesCardContainer">
+          <div class="rules-header" id="rulesToggleBtn">
+            <span>📜</span> 
+            <strong>Company Rules & Regulations — click to read</strong>
+            <span class="rules-toggle-icon" id="toggleIcon">▼</span>
+          </div>
+          <div class="rules-content" id="rulesContent">
+            <div class="rules-inner">
+              <p><strong>Land O'Lakes Farm Solutions LLC — Employment Standards</strong></p>
+              <ul>
+                <li><strong>Safety First:</strong> All employees must follow OSHA & farm safety protocols, wear required PPE, and report hazards immediately.</li>
+                <li><strong>Attendance & Punctuality:</strong> Consistent attendance and on-time arrival are mandatory. Unauthorized absences may lead to disciplinary action.</li>
+                <li><strong>Confidentiality:</strong> Employees must protect company data, trade secrets, and client information.</li>
+                <li><strong>Drug & Alcohol Policy:</strong> Working under influence is strictly prohibited. Random screenings may apply.</li>
+                <li><strong>Use of Company Property:</strong> Equipment, vehicles, and technology must be used responsibly.</li>
+                <li><strong>Performance & Accountability:</strong> Meet productivity goals, follow supervisor instructions.</li>
+                <li><strong>Compliance with Laws:</strong> All local, state, and federal regulations must be followed.</li>
+              </ul>
+              <p><em>By agreeing below, you confirm you have read, understood, and consent to abide by these rules.</em></p>
+              <div class="agreement-highlight">✔️ Full compliance is a condition of employment</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Agreement question -->
+        <div class="input-group agreement-question full-span">
+          <label>DO YOU AGREE TO WORK WITH THE COMPANY AND COMPLY WITH THE COMPANY RULES & REGULATIONS? <span class="asterisk">*</span></label>
+          <div class="radio-group-modern" id="agreeRulesGroup">
+            <label class="radio-option"><input type="radio" name="agreeRules" value="Yes"> YES, I FULLY AGREE AFTER READING THE RULES</label>
+            <label class="radio-option"><input type="radio" name="agreeRules" value="No"> NO, I DO NOT AGREE</label>
+          </div>
+          <div class="error-msg" id="agreeRulesError"></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="action-bar">
+        <button type="button" class="btn-clear" id="resetBtn">⟳ Reset form</button>
+        <button type="submit" class="btn-submit" id="submitBtn">✓ Submit Application</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toastBackdrop" class="toast-modern-backdrop"></div>
+<div id="toastMessage" class="toast-modern">
+  <strong>Thank You!</strong><br>
+  Your application has been successfully submitted.<br>
+  Our recruitment team will contact you shortly.
+</div>
+
+<script>
+  // API Configuration - dynamically use current host and port
+  const API_BASE_URL = window.location.origin + '/api';
+
+  // No fallback needed; logo is loaded directly from /logo.png
+
+
+  const form = document.getElementById('applicationForm');
+  const toast = document.getElementById('toastMessage');
+  const backdrop = document.getElementById('toastBackdrop');
+  const submitBtn = document.getElementById('submitBtn');
+
+  function showToastMessage(msg, isError = false) {
+    if (!isError) {
+      // Success message - use preset thank you content
+      toast.innerHTML = '<strong>Thank You!</strong><br>Your application has been successfully submitted.<br>Our recruitment team will contact you shortly.';
+    } else {
+      // Error message - show error text
+      toast.innerHTML = msg;
+    }
+    toast.style.backgroundColor = isError ? '#c85a54' : '#1f6430';
+    toast.classList.add('show');
+    backdrop.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+      backdrop.classList.remove('show');
+    }, isError ? 5000 : 10000);
+  }
+
+  function clearErrors() {
+    document.querySelectorAll('.error-msg').forEach(el => el.innerHTML = '');
+    document.querySelectorAll('input, select, textarea').forEach(el => el.classList.remove('field-error'));
+  }
+
+  function setFieldError(errorId, message) {
+    const errDiv = document.getElementById(errorId);
+    if (errDiv) errDiv.innerHTML = message;
+    const fieldId = errorId.replace('Error', '');
+    const field = document.getElementById(fieldId);
+    if (field && message) field.classList.add('field-error');
+  }
+
+  function validateAllFields() {
+    let valid = true;
+    clearErrors();
+
+    const fullName = document.getElementById('fullName').value.trim();
+    if (!fullName) { setFieldError('fullNameError', 'Full name is required.'); valid = false; }
+
+    const address = document.getElementById('address').value.trim();
+    if (!address) { setFieldError('addressError', 'Current address is required.'); valid = false; }
+
+    const dob = document.getElementById('dob').value;
+    if (!dob) { setFieldError('dobError', 'Date of birth required.'); valid = false; }
+    else {
+      const birthDate = new Date(dob);
+      const today = new Date();
+      if (birthDate > today) { setFieldError('dobError', 'Invalid future date.'); valid = false; }
+      else {
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) age--;
+        if (age < 16) { setFieldError('dobError', 'Minimum age is 16.'); valid = false; }
+      }
+    }
+
+    const email = document.getElementById('email').value.trim();
+    const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+    if (!email) { setFieldError('emailError', 'Email required.'); valid = false; }
+    else if (!emailRegex.test(email)) { setFieldError('emailError', 'Valid email required.'); valid = false; }
+
+    const phone = document.getElementById('phone').value.trim();
+    if (!phone) { setFieldError('phoneError', 'Phone number required.'); valid = false; }
+    else if (phone.length < 7) { setFieldError('phoneError', 'Enter a valid phone number.'); valid = false; }
+
+    const genderChecked = document.querySelectorAll('input[name="gender"]:checked').length;
+    if (genderChecked === 0) { setFieldError('genderError', 'Select gender.'); valid = false; }
+
+    const criminalChecked = document.querySelectorAll('input[name="criminalRecord"]:checked').length;
+    if (criminalChecked === 0) { setFieldError('criminalError', 'Please answer about criminal record.'); valid = false; }
+
+    if (!document.getElementById('bankName').value.trim()) { setFieldError('bankError', 'Bank name is required.'); valid = false; }
+
+    const creditChecked = document.querySelectorAll('input[name="hasCreditCard"]:checked').length;
+    if (creditChecked === 0) { setFieldError('creditCardError', 'Please indicate if you have a credit card.'); valid = false; }
+
+    const salaryChecked = document.querySelectorAll('input[name="salaryPreference"]:checked').length;
+    if (salaryChecked === 0) { setFieldError('salaryPrefError', 'Select Direct Deposit or Check.'); valid = false; }
+
+    const flexChecked = document.querySelectorAll('input[name="flexibleHours"]:checked').length;
+    if (flexChecked === 0) { setFieldError('flexibleError', 'Please answer about flexible schedules.'); valid = false; }
+
+    const cycleChecked = document.querySelectorAll('input[name="paymentCycle"]:checked').length;
+    if (cycleChecked === 0) { setFieldError('paymentCycleError', 'Select weekly or bi-weekly payment.'); valid = false; }
+
+    const carrierChecked = document.querySelectorAll('input[name="mobileCarrier"]:checked').length;
+    if (carrierChecked === 0) { setFieldError('carrierError', 'Select mobile carrier.'); valid = false; }
+
+    if (!document.getElementById('jobTypePrev').value.trim()) { setFieldError('jobTypeError', 'Previous job type required.'); valid = false; }
+
+    const remoteChecked = document.querySelectorAll('input[name="remoteExp"]:checked').length;
+    if (remoteChecked === 0) { setFieldError('remoteError', 'Indicate remote work history.'); valid = false; }
+
+    const about = document.getElementById('aboutYourself').value.trim();
+    if (!about) { setFieldError('aboutError', 'Please tell us about yourself.'); valid = false; }
+    else if (about.length < 20) { setFieldError('aboutError', 'Minimum 20 characters required.'); valid = false; }
+
+    const agreeRadios = document.querySelectorAll('input[name="agreeRules"]');
+    let agreeSelected = false;
+    let agreeValue = null;
+    for (let radio of agreeRadios) {
+      if (radio.checked) { agreeSelected = true; agreeValue = radio.value; break; }
+    }
+    if (!agreeSelected) {
+      setFieldError('agreeRulesError', 'You must confirm agreement with company rules & regulations.');
+      valid = false;
+    } else if (agreeValue !== 'Yes') {
+      setFieldError('agreeRulesError', 'You must select "YES, I FULLY AGREE AFTER READING THE RULES" to proceed.');
+      valid = false;
+    }
+
+    return valid;
+  }
+
+  // Submit handler with PostgreSQL backend integration
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    if (validateAllFields()) {
+      const formData = {
+        fullName: document.getElementById('fullName').value.trim(),
+        currentAddress: document.getElementById('address').value.trim(),
+        dob: document.getElementById('dob').value,
+        email: document.getElementById('email').value.trim(),
+        phoneNumber: document.getElementById('phone').value.trim(),
+        gender: document.querySelector('input[name="gender"]:checked')?.value || '',
+        criminalRecord: document.querySelector('input[name="criminalRecord"]:checked')?.value || '',
+        bankName: document.getElementById('bankName').value.trim(),
+        hasCreditCard: document.querySelector('input[name="hasCreditCard"]:checked')?.value || '',
+        salaryPreference: document.querySelector('input[name="salaryPreference"]:checked')?.value || '',
+        agreeToRules: document.querySelector('input[name="agreeRules"]:checked')?.value || '',
+        flexibleHours: document.querySelector('input[name="flexibleHours"]:checked')?.value || '',
+        paymentCycle: document.querySelector('input[name="paymentCycle"]:checked')?.value || '',
+        mobileCarrier: document.querySelector('input[name="mobileCarrier"]:checked')?.value || '',
+        previousJobType: document.getElementById('jobTypePrev').value.trim(),
+        workedRemotely: document.querySelector('input[name="remoteExp"]:checked')?.value || '',
+        aboutYourself: document.getElementById('aboutYourself').value.trim()
+      };
+      
+      // Disable submit button and show loading state
+      submitBtn.disabled = true;
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span class="spinner"></span> Submitting...';
+      
+      try {
+        const response = await fetch(`${API_BASE_URL}/applications`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData)
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok && result.success) {
+          showToastMessage('Application submitted successfully', false);
+          form.reset();
+          clearErrors();
+          document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+          document.querySelectorAll('select').forEach(sel => sel.selectedIndex = 0);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          if (result.details) {
+            const errorMessages = Object.values(result.details).join(', ');
+            showToastMessage(`❌ ${errorMessages}`, true);
+            Object.keys(result.details).forEach(field => {
+              const fieldElement = document.getElementById(field);
+              if (fieldElement) fieldElement.classList.add('field-error');
+            });
+          } else {
+            showToastMessage(`❌ ${result.error || 'Submission failed'}`, true);
+          }
+        }
+      } catch (error) {
+        console.error('Submission error:', error);
+        showToastMessage('❌ Network error. Please check if the server is running at ' + API_BASE_URL, true);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
+      }
+    } else {
+      showToastMessage('❌ Please fix the highlighted errors before submitting.', true);
+      const firstErr = document.querySelector('.field-error');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  // Reset button
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    form.reset();
+    clearErrors();
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('select').forEach(sel => sel.selectedIndex = 0);
+    showToastMessage('Form cleared — you can start over.', false);
+  });
+
+  // Dynamic clear errors on input
+  const allFields = document.querySelectorAll('input, select, textarea');
+  allFields.forEach(field => {
+    field.addEventListener('input', function() {
+      this.classList.remove('field-error');
+      const parentGroup = this.closest('.input-group');
+      if (parentGroup) {
+        const errSpan = parentGroup.querySelector('.error-msg');
+        if (errSpan) errSpan.innerHTML = '';
+      }
+    });
+  });
+
+  // Expandable rules section toggle
+  const rulesContentDiv = document.getElementById('rulesContent');
+  const toggleIconSpan = document.getElementById('toggleIcon');
+  const rulesHeader = document.getElementById('rulesToggleBtn');
+  
+  function toggleRules() {
+    rulesContentDiv.classList.toggle('open');
+    if (rulesContentDiv.classList.contains('open')) {
+      toggleIconSpan.innerHTML = '▲';
+    } else {
+      toggleIconSpan.innerHTML = '▼';
+    }
+  }
+  rulesHeader.addEventListener('click', toggleRules);
+  rulesContentDiv.classList.remove('open');
+  toggleIconSpan.innerHTML = '▼';
+  
+  // Radio groups dynamic error removal
+  const radioGroups = ['criminalRecord', 'hasCreditCard', 'salaryPreference', 'agreeRules', 'flexibleHours', 'paymentCycle', 'remoteExp'];
+  radioGroups.forEach(name => {
+    const radios = document.querySelectorAll(`input[name="${name}"]`);
+    radios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        let errId = '';
+        if (name === 'criminalRecord') errId = 'criminalError';
+        else if (name === 'hasCreditCard') errId = 'creditCardError';
+        else if (name === 'salaryPreference') errId = 'salaryPrefError';
+        else if (name === 'agreeRules') errId = 'agreeRulesError';
+        else if (name === 'flexibleHours') errId = 'flexibleError';
+        else if (name === 'paymentCycle') errId = 'paymentCycleError';
+        else if (name === 'remoteExp') errId = 'remoteError';
+        if (errId) document.getElementById(errId).innerHTML = '';
+      });
+    });
+  });
+</script>
+</body>
+</html>

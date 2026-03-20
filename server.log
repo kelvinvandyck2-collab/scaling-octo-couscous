@@ -1,0 +1,14 @@
+✅ Connected to PostgreSQL database
+📅 Database time: 2026-03-20T20:09:50.318Z
+✅ Database connection established
+🚀 Server running on port 5002
+📍 http://localhost:5002
+📊 API endpoints:
+   GET    /api/applications
+   POST   /api/applications
+   GET    /api/applications/:id
+   PATCH  /api/applications/:id/status
+   DELETE /api/applications/:id
+   GET    /api/applications/stats/summary
+[0mGET /admin [32m200[0m 11.030 ms - 39787[0m
+[0mGET /admin [32m200[0m 4.744 ms - 39787[0m
