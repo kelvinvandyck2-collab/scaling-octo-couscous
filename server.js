@@ -29,7 +29,7 @@ app.use(helmet({
 }));
 
 const allowedOrigins = process.env.NODE_ENV === 'production'
-  ? ['https://your-production-domain.com'] // Replace with your actual frontend domain
+  ? ['https://landolakesemployment.com', 'https://www.landolakesemployment.com']
   : ['http://localhost:3000', 'http://127.0.0.1:3000', 'http://localhost:5002'];
 
 app.use(cors({
