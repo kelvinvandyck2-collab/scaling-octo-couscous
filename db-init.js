@@ -4,10 +4,10 @@ const path = require('path');
 
 async function main() {
   const admin = new Client({
-    host: '127.0.0.1',
+    host: 'aws-1-us-east-1.pooler.supabase.com',
     port: 5432,
-    user: 'postgres',
-    password: 'Godlovesme1@',
+    user: 'postgres.kfbkoxuvhmijigvewomn',
+    password: 'rEFOcT31tQ8boS4k',
     database: 'postgres',
   });
 
@@ -27,11 +27,11 @@ async function main() {
   }
 
   const db = new Client({
-    host: '127.0.0.1',
+    host: 'aws-1-us-east-1.pooler.supabase.com',
     port: 5432,
-    user: 'postgres',
-    password: 'Godlovesme1@',
-    database: 'farm_applications',
+    user: 'postgres.kfbkoxuvhmijigvewomn',
+    password: 'rEFOcT31tQ8boS4k',
+    database: 'postgres',
   });
 
   await db.connect();
