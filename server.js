@@ -73,7 +73,7 @@ const startServer = async () => {
     app.post('/api/auth/login', (req, res) => {
       const { username, password } = req.body;
       // In a real app, use database hash check and proper JWT
-      if (username === 'admin' && password === 'admin123') {
+      if (username === 'support@landolakesemployment.com' && password === 'Benjamin123@') {
         res.json({ success: true, token: 'demo-access-token-' + Date.now() });
       } else {
         res.status(401).json({ success: false, error: 'Invalid username or password' });
