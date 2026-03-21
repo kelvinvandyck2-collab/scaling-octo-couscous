@@ -1,6 +1,6 @@
 {
   "name": "farm-application-backend",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Backend for Land O'Lakes Farm Solutions employment application with PostgreSQL",
   "main": "server.js",
   "scripts": {
