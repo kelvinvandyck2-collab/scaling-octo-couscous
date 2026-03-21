@@ -1,14 +1,11 @@
 const { Client } = require('pg');
 const fs = require('fs');
 const path = require('path');
+require('dotenv').config();
 
 async function main() {
   const admin = new Client({
-    host: 'aws-1-us-east-1.pooler.supabase.com',
-    port: 5432,
-    user: 'postgres.kfbkoxuvhmijigvewomn',
-    password: 'rEFOcT31tQ8boS4k',
-    database: 'postgres',
+    connectionString: process.env.DATABASE_URL || 'postgresql://localhost:5432/postgres',
   });
 
   await admin.connect();
@@ -27,11 +24,7 @@ async function main() {
   }
 
   const db = new Client({
-    host: 'aws-1-us-east-1.pooler.supabase.com',
-    port: 5432,
-    user: 'postgres.kfbkoxuvhmijigvewomn',
-    password: 'rEFOcT31tQ8boS4k',
-    database: 'postgres',
+    connectionString: process.env.DATABASE_URL || 'postgresql://localhost:5432/postgres',
   });
 
   await db.connect();
